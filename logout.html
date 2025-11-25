@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déconnexion réussie</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .logout-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 100%;
+      padding: 50px 40px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounce 1s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .logout-container h1 {
+      color: #2ecc71;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .logout-container p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .info-box {
+      background: #e8f8f5;
+      border-left: 4px solid #2ecc71;
+      padding: 15px;
+      margin-bottom: 30px;
+      text-align: left;
+      border-radius: 8px;
+    }
+    .info-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .btn-reconnect {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      color: #333;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 5px;
+    }
+    .btn-reconnect:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(168, 237, 234, 0.3);
+    }
+    .timer {
+      font-size: 14px;
+      color: #999;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="logout-container">
+    <div class="success-icon">✅</div>
+    <h1>Déconnexion réussie</h1>
+    <p>Vous avez été déconnecté avec succès du portail captif.</p>
+    <div class="info-box">
+      <p><strong>ℹ️ Information :</strong><br>
+      Votre session a été terminée. Pour accéder à nouveau à Internet, vous devrez vous reconnecter.</p>
+    </div>
+    <p>Merci d'avoir utilisé notre réseau !</p>
+    <a href="$PORTAL_ACTION$" class="btn-reconnect">🔄 Se reconnecter</a>
+    <div class="timer">
+      <p id="countdown"></p>
+    </div>
+  </div>
+  <script>
+    var seconds = 10;
+    var countdownElement = document.getElementById('countdown');
+    
+    function updateCountdown() {
+      if (seconds > 0) {
+        countdownElement.textContent = 'Redirection automatique dans ' + seconds + ' secondes...';
+        seconds--;
+        setTimeout(updateCountdown, 1000);
+      } else {
+        window.location.href = '$PORTAL_ACTION$';
+      }
+    }
+    
+    updateCountdown();
+  </script>
+</body>
+</html>

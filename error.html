@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erreur d'authentification</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .error-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 100%;
+      padding: 50px 40px;
+      text-align: center;
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    .error-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+    .error-container h1 {
+      color: #f5576c;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .error-container p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .error-details {
+      background: #fee;
+      border-left: 4px solid #f5576c;
+      padding: 15px;
+      margin-bottom: 30px;
+      text-align: left;
+      border-radius: 8px;
+    }
+    .error-details strong {
+      color: #f5576c;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .btn-retry {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-retry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(245, 87, 108, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <div class="error-icon">❌</div>
+    <h1>Échec de connexion</h1>
+    <p>Désolé, nous n'avons pas pu vous authentifier.</p>
+    <div class="error-details">
+      <strong>Détails de l'erreur :</strong>
+      $PORTAL_MESSAGE$
+    </div>
+    <p>Vérifiez vos identifiants et réessayez.</p>
+    <a href="javascript:history.back()" class="btn-retry">← Réessayer</a>
+  </div>
+</body>
+</html>
